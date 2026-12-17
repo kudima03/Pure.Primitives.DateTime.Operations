@@ -19,8 +19,8 @@ Temporal comparison conditions and ordering checks for `IDateTime` values in the
 | `AfterCondition` | Each value in the sequence is strictly after the previous (ascending order) |
 | `BeforeCondition` | Each value in the sequence is strictly before the previous (descending order) |
 | `NotEqualCondition` | Not all values represent the same moment |
-| `NotAfterCondition` | The sequence is not strictly ascending |
-| `NotBeforeCondition` | The sequence is not strictly descending |
+| `NotAfterCondition` | Each value is later than or equal to the next (non-increasing order); a single value is `true`, an empty sequence throws `ArgumentException` |
+| `NotBeforeCondition` | Each value is earlier than or equal to the next (non-decreasing order); a single value is `true`, an empty sequence throws `ArgumentException` |
 
 All six types accept `params IEnumerable<IDateTime>` and implement `IBool` from `Pure.Primitives.Abstractions`. Comparison covers all nine temporal fields: year, month, day, hour, minute, second, millisecond, microsecond, and nanosecond.
 

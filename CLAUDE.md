@@ -29,8 +29,8 @@ This is a **condition library** — six public `sealed record` types and one int
 | `AfterCondition` | Sequence is strictly ascending in time |
 | `BeforeCondition` | Sequence is strictly descending in time |
 | `NotEqualCondition` | Not all values are equal |
-| `NotAfterCondition` | Sequence is not strictly ascending |
-| `NotBeforeCondition` | Sequence is not strictly descending |
+| `NotAfterCondition` | Sequence is non-increasing (each value >= the next); a single value is `true`, an empty sequence throws `ArgumentException` |
+| `NotBeforeCondition` | Sequence is non-decreasing (each value <= the next); a single value is `true`, an empty sequence throws `ArgumentException` |
 
 All six types implement `IBool` from `Pure.Primitives.Abstractions` and accept `params IEnumerable<IDateTime>`. The internal `DateTimeComparer` orders `IDateTime` values field-by-field: year → month → day → hour → minute → second → millisecond → microsecond → nanosecond. `GetHashCode` and `ToString` throw `NotSupportedException` on all public types by design.
 
