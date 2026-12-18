@@ -27,7 +27,7 @@ All six types accept `params IEnumerable<IDateTime>` and implement `IBool` from 
 ## Design Principles
 
 - **IBool results** — every condition is an `IBool`, not a raw `bool`, keeping results composable within the Pure type system.
-- **Value semantics** — all types are `sealed record`s; `GetHashCode` and `ToString` are deliberately unsupported.
+- **No record equality** — all types are `sealed record`s, but `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`; compare `BoolValue` instead.
 - **AOT-compatible** — no reflection; the library is fully compatible with Native AOT compilation.
 
 ## Dependencies

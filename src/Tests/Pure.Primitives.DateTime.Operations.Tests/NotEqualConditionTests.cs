@@ -1,4 +1,5 @@
 using Pure.Primitives.Abstractions.Bool;
+using Pure.Primitives.Abstractions.Date;
 using Pure.Primitives.Abstractions.Time;
 using Pure.Primitives.Date;
 using Pure.Primitives.Number;
@@ -12,15 +13,16 @@ public sealed record NotEqualConditionTests
     [Fact]
     public void TakesNegativeResultOnSameValues()
     {
-        ITime currentTime = new CurrentTime();
+        IDate currentDate = new CurrentDateSnapshot();
+        ITime currentTime = new CurrentTimeSnapshot();
 
         IBool equality = new NotEqualCondition(
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime)
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime)
         );
 
         Assert.False(equality.BoolValue);
@@ -29,9 +31,11 @@ public sealed record NotEqualConditionTests
     [Fact]
     public void TakesNegativeResultOnTwoSameValues()
     {
+        IDate currentDate = new CurrentDateSnapshot();
+
         IBool equality = new NotEqualCondition(
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate())
+            new DateTime(currentDate),
+            new DateTime(currentDate)
         );
 
         Assert.False(equality.BoolValue);
@@ -50,13 +54,15 @@ public sealed record NotEqualConditionTests
     [Fact]
     public void TakesPositiveResultOnAllSameOneDifferentValue()
     {
-        ITime currentTime = new CurrentTime();
+        IDate currentDate = new CurrentDateSnapshot();
+        ITime currentTime = new CurrentTimeSnapshot();
+
         IBool equality = new NotEqualCondition(
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
-            new DateTime(new CurrentDate(), currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
+            new DateTime(currentDate, currentTime),
             new RandomDateTime()
         );
 
@@ -75,6 +81,24 @@ public sealed record NotEqualConditionTests
     {
         IBool equality = new NotEqualCondition();
         _ = Assert.Throws<ArgumentException>(() => equality.BoolValue);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NotEqualCondition(new RandomDateTime()).Equals(
+                new NotEqualCondition(new RandomDateTime())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NotEqualCondition(new RandomDateTime()).Equals(new object())
+        );
     }
 
     [Fact]

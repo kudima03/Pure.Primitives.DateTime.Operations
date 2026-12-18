@@ -1,6 +1,8 @@
 using Pure.Primitives.Abstractions.Bool;
 using Pure.Primitives.Abstractions.Date;
+using Pure.Primitives.Abstractions.Number;
 using Pure.Primitives.Date;
+using Pure.Primitives.Number;
 using Pure.Primitives.Random.DateTime;
 
 namespace Pure.Primitives.DateTime.Operations.Tests;
@@ -10,12 +12,14 @@ public sealed record NotAfterConditionTests
     [Fact]
     public void TakesPositiveResultOnSameValues()
     {
+        IDate currentDate = new CurrentDateSnapshot();
+
         IBool equality = new NotAfterCondition(
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate())
+            new DateTime(currentDate),
+            new DateTime(currentDate),
+            new DateTime(currentDate),
+            new DateTime(currentDate),
+            new DateTime(currentDate)
         );
 
         Assert.True(equality.BoolValue);
@@ -24,9 +28,11 @@ public sealed record NotAfterConditionTests
     [Fact]
     public void TakesPositiveResultOnTwoSameValues()
     {
+        IDate currentDate = new CurrentDateSnapshot();
+
         IBool equality = new NotAfterCondition(
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate())
+            new DateTime(currentDate),
+            new DateTime(currentDate)
         );
 
         Assert.True(equality.BoolValue);
@@ -184,6 +190,20 @@ public sealed record NotAfterConditionTests
     }
 
     [Fact]
+    public void TakesNegativeResultOnAscendingNanoseconds()
+    {
+        IDate date = new Date.Date(new DateOnly(2000, 1, 1));
+        INumber<ushort> one = new UShort(1);
+
+        IBool equality = new NotAfterCondition(
+            new DateTime(date, new Time.Time(one, one, one, one, one, new UShort(1))),
+            new DateTime(date, new Time.Time(one, one, one, one, one, new UShort(2)))
+        );
+
+        Assert.False(equality.BoolValue);
+    }
+
+    [Fact]
     public void ProduceTrueOnSingleElementInCollection()
     {
         IBool equality = new NotAfterCondition(new CurrentDateTime());
@@ -195,6 +215,24 @@ public sealed record NotAfterConditionTests
     {
         IBool equality = new NotAfterCondition();
         _ = Assert.Throws<ArgumentException>(() => equality.BoolValue);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NotAfterCondition(new RandomDateTime()).Equals(
+                new NotAfterCondition(new RandomDateTime())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new NotAfterCondition(new RandomDateTime()).Equals(new object())
+        );
     }
 
     [Fact]
