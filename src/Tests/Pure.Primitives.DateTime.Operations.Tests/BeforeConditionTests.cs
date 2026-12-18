@@ -10,12 +10,14 @@ public sealed record BeforeConditionTests
     [Fact]
     public void TakesNegativeResultOnSameValues()
     {
+        IDate currentDate = new CurrentDateSnapshot();
+
         IBool equality = new BeforeCondition(
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate())
+            new DateTime(currentDate),
+            new DateTime(currentDate),
+            new DateTime(currentDate),
+            new DateTime(currentDate),
+            new DateTime(currentDate)
         );
 
         Assert.False(equality.BoolValue);
@@ -24,9 +26,11 @@ public sealed record BeforeConditionTests
     [Fact]
     public void TakesNegativeResultOnTwoSameValues()
     {
+        IDate currentDate = new CurrentDateSnapshot();
+
         IBool equality = new BeforeCondition(
-            new DateTime(new CurrentDate()),
-            new DateTime(new CurrentDate())
+            new DateTime(currentDate),
+            new DateTime(currentDate)
         );
 
         Assert.False(equality.BoolValue);
