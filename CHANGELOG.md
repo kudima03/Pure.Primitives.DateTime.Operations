@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Breaking:** `Equals` now throws `NotSupportedException` on every type, as `GetHashCode` and `ToString` already did. Previously, two instances built from equal values could silently compare as different. This also affects `==` and `!=` between two different instances of the same concrete type, and `x == null` on a non-null variable of a concrete type. Compare `BoolValue` instead, and use `x is null`.
+
+---
+
 ## [0.5.0] — 2026-11-11
 
 ### Added
